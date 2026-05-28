@@ -1,0 +1,16 @@
+package Com.example.Config;
+
+import Com.example.DB.DatabaseConnection;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.ComponentScan;
+import org.springframework.context.annotation.Configuration;
+
+@Configuration
+@ComponentScan("Com.example")
+public class AppConfig {
+
+    @Bean(initMethod = "init",destroyMethod = "cleanUp")
+    public DatabaseConnection databaseConnection(){
+        return new DatabaseConnection();
+    }
+}
